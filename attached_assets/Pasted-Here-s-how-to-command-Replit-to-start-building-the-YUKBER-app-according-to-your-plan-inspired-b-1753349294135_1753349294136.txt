@@ -1,0 +1,206 @@
+Here's how to **command Replit to start building the YUKBER app** according to your plan (inspired by inDrive, using 2GIS, multilingual AI agent, Steve Jobs design, etc.).
+
+---
+
+## ✅ **Step-by-Step Replit Command Plan to Build YUKBER**
+
+---
+
+### 🟦 1. **Create New Replit Project**
+
+**Command:**
+
+```bash
+npx create-react-app yukber --template typescript
+```
+
+Or use:
+
+```bash
+npx create-expo-app yukber-app
+```
+
+*If you’re building with React Native for mobile.*
+
+---
+
+### 🟩 2. **Install Core Dependencies**
+
+```bash
+npm install axios react-router-dom @reduxjs/toolkit react-redux
+npm install @react-google-maps/api i18next react-i18next
+```
+
+*For 2GIS:*
+
+```bash
+npm install @2gis/mapgl
+```
+
+---
+
+### 🟨 3. **Setup Environment Keys**
+
+Go to your Replit `.env` file:
+
+```env
+VITE_2GIS_API_KEY=your_2gis_api_key
+VITE_OPENAI_API_KEY=your_openai_key
+```
+
+---
+
+### 🟧 4. **Build Map Component with 2GIS**
+
+**Command:** Create a new file:
+
+```bash
+touch src/components/Map2GIS.tsx
+```
+
+**Add this code inside:**
+
+```tsx
+import { useEffect, useRef } from "react";
+import { load } from "@2gis/mapgl";
+
+const Map2GIS = () => {
+  const mapContainer = useRef(null);
+
+  useEffect(() => {
+    const initMap = async () => {
+      const map = await load();
+      new map.Map(mapContainer.current, {
+        center: [67.84, 40.12], // Jizzakh
+        zoom: 13,
+        key: import.meta.env.VITE_2GIS_API_KEY,
+      });
+    };
+    initMap();
+  }, []);
+
+  return <div ref={mapContainer} style={{ width: "100%", height: "100vh" }} />;
+};
+
+export default Map2GIS;
+```
+
+---
+
+### 🟦 5. **Setup Multilingual AI Agent (Uzbek / Russian / English)**
+
+**Command:** Create `src/agents/SonicAgent.ts`
+
+```ts
+import { Configuration, OpenAIApi } from "openai";
+
+const openai = new OpenAIApi(new Configuration({
+  apiKey: import.meta.env.VITE_OPENAI_API_KEY,
+}));
+
+export const getSonicResponse = async (message: string, lang: string = 'uz') => {
+  const prompt = {
+    uz: `Siz Jizzax shahridagi yuk tashish bo‘yicha AI yordamchisiz...`,
+    ru: `Вы — AI помощник по грузоперевозкам в городе Джизак...`,
+    en: `You are an AI assistant for truck ordering in Jizzakh...`,
+  };
+
+  const res = await openai.createChatCompletion({
+    model: "gpt-4",
+    messages: [{ role: "system", content: prompt[lang] }, { role: "user", content: message }],
+  });
+
+  return res.data.choices[0].message.content;
+};
+```
+
+---
+
+### 🟨 6. **Design with Steve Jobs’ Minimalist Philosophy**
+
+Use **Tailwind CSS** for clean UI.
+
+**Command:**
+
+```bash
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+```
+
+Then configure `tailwind.config.js` and use utility classes:
+
+```html
+<div className="min-h-screen flex flex-col items-center justify-center bg-white text-gray-900">
+  <h1 className="text-3xl font-semibold">YUKBER</h1>
+</div>
+```
+
+---
+
+### 🟫 7. **Enable Driver Booking Button**
+
+In your driver card component:
+
+```tsx
+<Button onClick={() => handleBooking(driver.id)}>Band qilish</Button>
+```
+
+And backend call in `handleBooking()`:
+
+```ts
+const handleBooking = async (driverId: string) => {
+  await axios.post('/api/book-driver', { driverId, customerId });
+};
+```
+
+---
+
+### 🔵 8. **Create Realtime Location Tracking**
+
+Use **Firebase** or socket.io to share location.
+
+**Install:**
+
+```bash
+npm install firebase
+```
+
+Set up driver location update:
+
+```ts
+firebase.firestore().collection('drivers').doc(driverId).update({
+  location: { lat, lng }
+});
+```
+
+---
+
+### 🟣 9. **Optional: Add Payment Integration**
+
+Later you can integrate:
+
+* [Click.uz](https://click.uz)
+* [Payme.uz](https://payme.uz)
+* Stripe (for international)
+
+---
+
+### ⚙️ Final Folder Structure
+
+```
+src/
+  components/
+    Map2GIS.tsx
+    DriverCard.tsx
+  agents/
+    SonicAgent.ts
+  pages/
+    Home.tsx
+    Booking.tsx
+  App.tsx
+.env
+```
+
+---
+
+Would you like me to generate the full UI with Tailwind design or backend logic for driver booking and price negotiation next?

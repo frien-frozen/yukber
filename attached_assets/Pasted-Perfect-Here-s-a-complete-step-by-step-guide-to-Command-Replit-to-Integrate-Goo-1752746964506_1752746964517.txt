@@ -1,0 +1,153 @@
+Perfect! Here's a complete step-by-step guide to:
+
+---
+
+## 🛠️ **Command Replit to Integrate Google Maps into React App**
+
+### 🔗 Use case: **YUKBER App – Map for Customers & Drivers**
+
+---
+
+### 🧩 Step 1: 🏗️ Create React Project in Replit
+
+1. Go to [Replit](https://replit.com)
+2. Click **Create Repl**
+3. Choose **React** template
+4. Name it: `YUKBER-MAP`
+
+---
+
+### 📦 Step 2: 🔌 Install Dependencies
+
+Inside the **Shell** in Replit:
+
+```bash
+npm install @react-google-maps/api
+```
+
+---
+
+### 🗺️ Step 3: Get Google Maps API Key
+
+1. Go to: [Google Cloud Console](https://console.cloud.google.com/)
+2. Create a new project
+3. Enable **Maps JavaScript API**
+4. Go to **Credentials** > Create API Key
+5. Copy your API key
+
+---
+
+### 🧾 Step 4: Create `MapComponent.jsx`
+
+Inside your `/src` folder, add a new file:
+
+```jsx
+// src/MapComponent.jsx
+
+import React from "react";
+import { GoogleMap, useJsApiLoader, Marker, DirectionsRenderer } from "@react-google-maps/api";
+
+const containerStyle = {
+  width: "100%",
+  height: "100vh"
+};
+
+const center = {
+  lat: 40.121, // Jizzakh or starting location
+  lng: 67.828
+};
+
+const MapComponent = () => {
+  const { isLoaded } = useJsApiLoader({
+    googleMapsApiKey: "YOUR_API_KEY_HERE", // ← Paste your key here
+  });
+
+  return isLoaded ? (
+    <GoogleMap mapContainerStyle={containerStyle} center={center} zoom={13}>
+      <Marker position={center} />
+    </GoogleMap>
+  ) : (
+    <h3>Loading Map...</h3>
+  );
+};
+
+export default MapComponent;
+```
+
+---
+
+### 🧩 Step 5: Update `App.jsx`
+
+```jsx
+// src/App.jsx
+
+import React from "react";
+import MapComponent from "./MapComponent";
+
+function App() {
+  return (
+    <div>
+      <h2 style={{ textAlign: "center" }}>YUKBER – Map View</h2>
+      <MapComponent />
+    </div>
+  );
+}
+
+export default App;
+```
+
+---
+
+## 🎨 UI Design of Map Screen
+
+### 1. **Customer App View**
+
+```plaintext
++---------------------------------------------------+
+| 🔍 Pickup Location [   Search Bar Input       ]   |
+| 📦 Drop-off Location [   Search Bar Input     ]   |
+|                                                   |
+|   🗺️ [Map Shows Nearby Trucks as Icons]          |
+|                                                   |
+|   🚛 Truck 1     🚛 Truck 2      🚛 Truck 3        |
+|                                                   |
+|  [Estimate Price]  $12.50   [Request Driver] 🔘   |
++---------------------------------------------------+
+```
+
+---
+
+### 2. **Driver App View**
+
+```plaintext
++---------------------------------------------------+
+| 🛠️ Task: Pick up goods from Bahor Street          |
+| 📍 Navigate [Open Google Navigation API]          |
+|                                                   |
+|   🗺️ [Route Highlighted on Map]                   |
+|                                                   |
+|   ✅ Pickup Done     [Start Delivery Button] 🔘   |
+|                                                   |
+|   🚚 Live Truck Tracking + Estimated Arrival      |
++---------------------------------------------------+
+```
+
+---
+
+## 📡 Optional: Real-Time Tracking (using Firebase)
+
+Later, we can integrate:
+
+* Firebase Realtime DB or Firestore for truck location updates
+* GeoFire for proximity queries
+* Live tracking for both customer and driver apps
+
+---
+
+Would you like me to:
+
+* Generate a **Replit-ready repo** you can fork?
+* Add **search with Autocomplete** and **route directions**?
+* Show a **price calculator based on km**?
+
+Let me know which you'd like to build next!

@@ -1,0 +1,135 @@
+Here’s a **Replit command and development structure** to begin building the **“Jizzakh Truck Share”** app with a **Steve Jobs-inspired** design philosophy — minimal, intuitive, and user-focused.
+
+---
+
+## **Replit Command to Scaffold the App**
+
+You can run the following command in the Replit Shell (for a **React + Firebase** project):
+
+```bash
+npx create-react-app jizzakh-truck-share --template typescript
+cd jizzakh-truck-share
+npm install react-router-dom firebase styled-components react-icons
+```
+
+Then configure Firebase in a separate `firebase.ts` file and initialize your authentication and database.
+
+---
+
+## **Design Principles (Inspired by Steve Jobs)**
+
+Follow these in your component architecture and styling:
+
+* **Clarity over clutter** – no overload of features per screen
+* **One primary action per screen**
+* **Beautiful typography and white space**
+* **Smooth animations for transitions and confirmations**
+* **Consistency** – every interaction should feel predictable
+
+---
+
+## **Folder Structure (Simplified & Clean)**
+
+```
+src/
+│
+├── components/
+│   ├── DriverProfile.tsx
+│   ├── CustomerRequestForm.tsx
+│   ├── RideCard.tsx
+│   └── NavBar.tsx
+│
+├── pages/
+│   ├── Home.tsx
+│   ├── Register.tsx
+│   ├── Login.tsx
+│   ├── DriverDashboard.tsx
+│   └── CustomerDashboard.tsx
+│
+├── firebase.ts
+├── App.tsx
+└── index.tsx
+```
+
+---
+
+## **Page Design Overview**
+
+### **1. Home Page**
+
+* Tagline: *“Transport. Trusted. Local.”*
+* Two buttons:
+
+  * “I Need a Truck” (Customer)
+  * “I Have a Truck” (Driver)
+
+### **2. Register/Login**
+
+* Simple, no distractions
+* Only essential fields: Name, Phone, Password
+* Driver side asks for truck info & uploads docs
+
+### **3. Driver Dashboard**
+
+* Toggle availability (Online/Offline)
+* Incoming requests with:
+
+  * Pickup location
+  * Drop-off
+  * Estimated price
+  * "Accept" or "Reject" button
+
+### **4. Customer Dashboard**
+
+* Create Request Form:
+
+  * Pickup and drop-off
+  * Description of items
+  * Suggested price or open bidding
+* List of matched drivers
+* “Track My Delivery” button
+
+---
+
+## **Styling Snippet (Styled-Components Example)**
+
+```tsx
+const Button = styled.button`
+  background: #ff6b00;
+  color: white;
+  font-size: 16px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+
+  &:hover {
+    background: #e65c00;
+  }
+`;
+```
+
+---
+
+## **Next Steps**
+
+1. **Setup Firebase Auth & Firestore**:
+
+   * Users Collection
+   * Jobs Collection
+   * Realtime driver/customer updates
+
+2. **Implement Google Maps API** for live tracking and address input
+
+3. **Add mobile responsiveness** with `styled-components` media queries
+
+---
+
+Would you like me to:
+
+* Generate **UI mockups**?
+* Prepare a **Replit boilerplate project link**?
+* Write specific code for registration or order request form?
+
+Let me know which part you'd like help building first.

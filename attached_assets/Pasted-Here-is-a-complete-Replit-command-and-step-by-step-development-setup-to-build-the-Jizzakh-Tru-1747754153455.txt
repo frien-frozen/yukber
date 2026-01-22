@@ -1,0 +1,247 @@
+Here is a **complete Replit command and step-by-step development setup** to build the **“Jizzakh Truck Share”** app from scratch, with:
+
+* **Multilingual support** (Uzbek as default + Russian)
+* **Steve Jobs’ design philosophy** (minimalism, elegance, intuitive use)
+* **Tailored for the Uzbek market**, but scalable globally
+* **Functional, ready-to-use MVP**
+
+---
+
+## **Step 1: Create the Project**
+
+In the Replit Shell, run:
+
+```bash
+npx create-react-app jizzakh-truck-share --template typescript
+cd jizzakh-truck-share
+npm install react-router-dom firebase styled-components i18next react-i18next i18next-browser-languagedetector react-icons
+```
+
+---
+
+## **Step 2: Set Up Folder Structure**
+
+In the Replit file explorer, create:
+
+```
+src/
+├── assets/
+├── components/
+├── pages/
+├── locales/
+│   ├── uz/
+│   │   └── translation.json
+│   └── ru/
+│       └── translation.json
+├── firebase.ts
+├── i18n.ts
+├── App.tsx
+└── index.tsx
+```
+
+---
+
+## **Step 3: Multilingual Support (Uzbek + Russian)**
+
+### `src/locales/uz/translation.json`
+
+```json
+{
+  "welcome": "Xush kelibsiz",
+  "register": "Ro'yxatdan o'tish",
+  "login": "Kirish",
+  "needTruck": "Yuk mashinasi kerak",
+  "haveTruck": "Yuk mashinam bor",
+  "logout": "Chiqish"
+}
+```
+
+### `src/locales/ru/translation.json`
+
+```json
+{
+  "welcome": "Добро пожаловать",
+  "register": "Регистрация",
+  "login": "Войти",
+  "needTruck": "Нужен грузовик",
+  "haveTruck": "У меня есть грузовик",
+  "logout": "Выйти"
+}
+```
+
+### `src/i18n.ts`
+
+```ts
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+import LanguageDetector from 'i18next-browser-languagedetector';
+
+import uz from './locales/uz/translation.json';
+import ru from './locales/ru/translation.json';
+
+i18n
+  .use(LanguageDetector)
+  .use(initReactI18next)
+  .init({
+    resources: {
+      uz: { translation: uz },
+      ru: { translation: ru },
+    },
+    fallbackLng: 'uz',
+    interpolation: {
+      escapeValue: false,
+    },
+  });
+
+export default i18n;
+```
+
+### Load `i18n.ts` in `src/index.tsx`
+
+```tsx
+import React from 'react';
+import ReactDOM from 'react-dom';
+import App from './App';
+import './i18n';
+
+ReactDOM.render(<App />, document.getElementById('root'));
+```
+
+---
+
+## **Step 4: Design Principles (Steve Jobs-inspired)**
+
+### Key UI Features:
+
+* Large touch targets (buttons, text)
+* Minimal color palette (white, orange, gray)
+* One main action per screen
+* Simple, fast animations
+
+### Sample Component (Home.tsx):
+
+```tsx
+import React from 'react';
+import styled from 'styled-components';
+import { useTranslation } from 'react-i18next';
+
+const Home = () => {
+  const { t, i18n } = useTranslation();
+
+  return (
+    <Container>
+      <h1>{t('welcome')}</h1>
+      <Button onClick={() => i18n.changeLanguage('uz')}>Uzbek</Button>
+      <Button onClick={() => i18n.changeLanguage('ru')}>Русский</Button>
+      <ActionButton>{t('needTruck')}</ActionButton>
+      <ActionButton>{t('haveTruck')}</ActionButton>
+    </Container>
+  );
+};
+
+const Container = styled.div`
+  padding: 2rem;
+  text-align: center;
+`;
+
+const Button = styled.button`
+  margin: 0.5rem;
+  padding: 0.8rem 1.2rem;
+  font-size: 16px;
+  background: #f1f1f1;
+  border: none;
+  border-radius: 8px;
+`;
+
+const ActionButton = styled(Button)`
+  background: #ff6b00;
+  color: white;
+`;
+
+export default Home;
+```
+
+---
+
+## **Step 5: Firebase Setup for Functionality**
+
+In Replit, set up Firebase project and create `firebase.ts`:
+
+```ts
+import { initializeApp } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
+
+const firebaseConfig = {
+  apiKey: 'YOUR-API-KEY',
+  authDomain: 'YOUR-AUTH-DOMAIN',
+  projectId: 'YOUR-PROJECT-ID',
+  storageBucket: 'YOUR-STORAGE-BUCKET',
+  messagingSenderId: 'YOUR-SENDER-ID',
+  appId: 'YOUR-APP-ID',
+};
+
+const app = initializeApp(firebaseConfig);
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+```
+
+---
+
+## **Step 6: Routing & Navigation**
+
+Install routing:
+
+```bash
+npm install react-router-dom
+```
+
+Setup in `App.tsx`:
+
+```tsx
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import Home from './pages/Home';
+import Register from './pages/Register';
+import Login from './pages/Login';
+
+function App() {
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
+      </Routes>
+    </Router>
+  );
+}
+
+export default App;
+```
+
+---
+
+## **Step 7: Customization for Uzbek Market**
+
+* Currency in UZS (so'm)
+* Default phone authentication (common in Uzbekistan)
+* Address system compatible with local street names
+* Uzbek transport terms: “Yuk mashinasi”, “Haydovchi”, “Buyurtma”
+
+---
+
+## **Step 8: Prepare for Expansion**
+
+* Add ability to support new languages by just adding new `translation.json` files
+* Use environment variables for region-specific Firebase configs
+* Keep truck size and rules as configurable fields (not hardcoded)
+
+---
+
+Would you like me to:
+
+* Generate mock UI screens (Figma-style)?
+* Upload boilerplate project to Replit and share the link?
+* Add authentication and job request logic next?
+
+Let me know how you want to continue — your app can be fully functional within days!

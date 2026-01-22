@@ -1,0 +1,144 @@
+Here is your **Replit integration command** and setup to **embed a customized 2GIS map tailored for Uzbekistan** — with a **clean, inDrive-style dark map UI** for your **YUKBER** app, using React and Vite.
+
+---
+
+### ✅ Step-by-Step Replit Command for 2GIS Integration (inDrive-style, Uzbekistan-specific)
+
+---
+
+### 🧱 1. **Install 2GIS SDK**
+
+Open the Replit **Shell** and run:
+
+```bash
+npm install @2gis/mapgl
+```
+
+---
+
+### 🔐 2. **Get 2GIS API Key**
+
+* Go to: [https://dev.2gis.com/](https://dev.2gis.com/)
+* Register/Login
+* Create a project (e.g., `YUKBER`)
+* Copy your **API key**
+
+---
+
+### 🔧 3. **Store API Key in Replit**
+
+In your Replit project:
+
+* Go to `.env` file (or create one)
+* Add:
+
+```env
+VITE_2GIS_API_KEY=your_2gis_api_key_here
+```
+
+---
+
+### 🗺️ 4. **Create a Custom Map Component**
+
+Create a file:
+
+```bash
+src/components/YukberMap.jsx
+```
+
+Paste this **React component** code:
+
+```jsx
+import { useEffect, useRef } from 'react';
+import * as mapgl from '@2gis/mapgl';
+
+const YukberMap = () => {
+  const mapContainer = useRef(null);
+
+  useEffect(() => {
+    const map = new mapgl.Map(mapContainer.current, {
+      center: [68.7791, 40.1158], // Jizzakh coordinates
+      zoom: 13,
+      key: import.meta.env.VITE_2GIS_API_KEY,
+      style: 'dark', // inDrive-style dark map
+      lang: 'uz', // Uzbek labels where supported
+    });
+
+    return () => map.destroy();
+  }, []);
+
+  return (
+    <div
+      ref={mapContainer}
+      className="w-full h-[80vh] rounded-2xl shadow-lg border border-neutral-700"
+    />
+  );
+};
+
+export default YukberMap;
+```
+
+---
+
+### 💻 5. **Use It in App.jsx or Map Screen**
+
+```jsx
+import YukberMap from './components/YukberMap';
+
+function App() {
+  return (
+    <div className="bg-[#0f0f0f] text-white p-4 min-h-screen font-sans">
+      <h1 className="text-2xl font-semibold mb-4">YUKBER — Xarita</h1>
+      <YukberMap />
+    </div>
+  );
+}
+
+export default App;
+```
+
+---
+
+### 🎨 6. **Style Like inDrive (Minimal UI)**
+
+Use **Tailwind CSS** or custom CSS to keep:
+
+* **Dark backgrounds**
+* **Minimal controls**
+* **2 rounded buttons only**: for `pickup` and `drop-off` points
+* Add optional soft glow around selected points
+
+---
+
+### 🇺🇿 7. **Customize to Uzbekistan**
+
+Set center and zoom for Uzbekistan-wide view:
+
+```js
+center: [64.5853, 41.3775], // Uzbekistan central
+zoom: 6.5
+```
+
+Or for **city-level** zoom like Jizzakh:
+
+```js
+center: [67.8422, 40.1270], // Jizzakh
+zoom: 13
+```
+
+---
+
+### 🚀 8. \[Optional] Add Marker Logic (Pickup/Drop)
+
+If you want I can add:
+
+* OnClick map to select points
+* Pickup/Drop markers
+* Draw directions (routing)
+* Show available trucks
+
+---
+
+Would you like me to **add onClick markers and route drawing like inDrive** now?
+
+Just say: **"Add pickup and drop logic with route"** and I’ll generate it.

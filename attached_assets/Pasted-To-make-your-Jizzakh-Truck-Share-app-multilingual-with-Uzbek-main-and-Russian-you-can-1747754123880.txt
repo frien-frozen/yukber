@@ -1,0 +1,143 @@
+To make your **Jizzakh Truck Share** app multilingual with **Uzbek (main)** and **Russian**, you can use the **`react-i18next`** library for internationalization.
+
+Here’s how to **command Replit** to install and set up multilingual support:
+
+---
+
+### **1. Install Required Packages**
+
+In Replit Shell:
+
+```bash
+npm install i18next react-i18next i18next-browser-languagedetector
+```
+
+---
+
+### **2. Command Replit to Set Up Language Files**
+
+Create a new folder called `locales` with two subfolders for Uzbek and Russian.
+
+```bash
+mkdir -p src/locales/uz src/locales/ru
+```
+
+Then, create two translation files:
+
+**`src/locales/uz/translation.json`**:
+
+```json
+{
+  "welcome": "Xush kelibsiz",
+  "register": "Ro'yxatdan o'tish",
+  "login": "Kirish",
+  "requestTruck": "Yuk mashinasi chaqirish",
+  "offerService": "Xizmat taklif qilish"
+}
+```
+
+**`src/locales/ru/translation.json`**:
+
+```json
+{
+  "welcome": "Добро пожаловать",
+  "register": "Регистрация",
+  "login": "Войти",
+  "requestTruck": "Вызвать грузовик",
+  "offerService": "Предложить услугу"
+}
+```
+
+---
+
+### **3. Command Replit to Create i18n Config File**
+
+In `src/i18n.ts`:
+
+```ts
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+import LanguageDetector from 'i18next-browser-languagedetector';
+
+import translationUz from './locales/uz/translation.json';
+import translationRu from './locales/ru/translation.json';
+
+i18n
+  .use(LanguageDetector)
+  .use(initReactI18next)
+  .init({
+    resources: {
+      uz: { translation: translationUz },
+      ru: { translation: translationRu },
+    },
+    fallbackLng: 'uz',
+    interpolation: {
+      escapeValue: false,
+    },
+  });
+
+export default i18n;
+```
+
+---
+
+### **4. Load i18n in App**
+
+In `src/index.tsx`:
+
+```tsx
+import React from 'react';
+import ReactDOM from 'react-dom';
+import App from './App';
+import './i18n'; // import i18n
+
+ReactDOM.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+  document.getElementById('root')
+);
+```
+
+---
+
+### **5. Use Translations in Components**
+
+Example in `Home.tsx`:
+
+```tsx
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+
+const Home = () => {
+  const { t, i18n } = useTranslation();
+
+  return (
+    <div>
+      <h1>{t('welcome')}</h1>
+      <button onClick={() => i18n.changeLanguage('uz')}>Uzbek</button>
+      <button onClick={() => i18n.changeLanguage('ru')}>Русский</button>
+    </div>
+  );
+};
+
+export default Home;
+```
+
+---
+
+### **Now your app will:**
+
+* Automatically detect user language (Uzbek or Russian)
+* Allow switching languages manually
+* Display UI in both languages from translation files
+
+---
+
+Would you like me to:
+
+* Generate all essential UI translation keys in Uzbek & Russian?
+* Set Uzbek as default regardless of browser setting?
+* Help auto-switch based on user preference?
+
+Let me know the next step!
