@@ -251,7 +251,7 @@ export default function Profile() {
                 <div className="bg-gray-light rounded-lg p-4 mt-6">
                   <h3 className="font-medium mb-2">Contact Information</h3>
                   <p className="text-gray-600 text-sm">Email: contact@yukber.com</p>
-                  <p className="text-gray-600 text-sm">Phone: +998946887004</p>
+                  <p className="text-gray-600 text-sm">Phone: +998944101777</p>
                   <p className="text-gray-600 text-sm">Hours: 24/7 Support</p>
                 </div>
               </CardContent>

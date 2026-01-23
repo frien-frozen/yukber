@@ -16,7 +16,7 @@ export default function Footer() {
           <div>
             <h3 className="font-bold mb-4">{t("footer.contacts")}</h3>
             <ul className="space-y-2">
-              <li><i className="fas fa-phone mr-2"></i> +998946887004</li>
+              <li><i className="fas fa-phone mr-2"></i> +998944101777</li>
               <li><i className="fas fa-envelope mr-2"></i> contact@yukber.com</li>
               <li><i className="fas fa-map-marker-alt mr-2"></i> Jizzax, Sharof Rashidov ko'chasi, 54</li>
             </ul>
